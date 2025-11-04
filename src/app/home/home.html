@@ -1,0 +1,145 @@
+<script lang="ts">
+
+</script>
+<main class="flex flex-col">
+    <div class=" border-primary-500 border-b-4 w-sm">
+        <h1 class="text-4xl">Home</h1>
+    </div>
+    <div class="flex justify-between w-full mt-10">
+        <div
+            class="flex flex-col gap-3 justify-center items-center ali w-xs h-50 p-10 shadow-[5px_5px_rgba(0,0,0,0.15)] border-1 border-[rgba(0,0,0,0.45)] rounded-lg">
+            <div class="text-7xl" [ngClass]="{
+                                                    ' text-green-600 ':totalBalance() > 0,
+                                                    'text-red-600 ': totalBalance() < 0
+                                                }">{{totalBalance() | currency }}</div>
+            <span>Total balance</span>
+        </div>
+
+
+        <div
+            class="flex flex-col gap-3 w-xs h-50 p-10 shadow-[5px_5px_rgba(0,0,0,0.15)] border-1 border-[rgba(0,0,0,0.45)] rounded-lg">
+            <span>Lorem Ipsum</span>
+            <span>Lorem ipsum dolor sit amet</span>
+            <span>Lorem ipsum dolor sit amet </span>
+        </div>
+        <div
+            class="flex flex-col gap-3 w-xs h-50 p-10 shadow-[5px_5px_rgba(0,0,0,0.15)] border-1 border-[rgba(0,0,0,0.45)] rounded-lg">
+            <span>Lorem Ipsum</span>
+            <span>Lorem ipsum dolor sit amet</span>
+            <span>Lorem ipsum dolor sit amet </span>
+        </div>
+        <div
+            class="flex flex-col gap-3 w-xs h-50 p-10 shadow-[5px_5px_rgba(0,0,0,0.15)] border-1 border-[rgba(0,0,0,0.45)] rounded-lg">
+            <span>Lorem Ipsum</span>
+            <span>Lorem ipsum dolor sit amet</span>
+            <span>Lorem ipsum dolor sit amet </span>
+        </div>
+    </div>
+    <div class="mt-10">
+        <div class="text-gray-800">
+            <div>
+                <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-md">
+                    <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+                        <h2 class="text-lg font-semibold text-gray-900">Watchlist</h2>
+                        <button
+                            class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                            (click)="changeFormStatus()">
+                            @if (newQuote){
+                            CLOSE
+                            }
+                            @else if (!newQuote) {ADD}
+
+                        </button>
+                    </div>
+                    <div>
+                        @if (newQuote){
+                        <form class="flex flex-col p-4" [formGroup]="quoteForm" (ngSubmit)="onSubmitQuote()">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div class="flex flex-col">
+                                    <label for="ticker" class="mb-1 text-sm font-medium text-gray-700">Ticker</label>
+                                    <input id="ticker" type="text" formControlName="ticker" placeholder="AAPL"
+                                        class="rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 placeholder:text-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200" />
+                                </div>
+                                <div class="flex flex-col">
+                                    <label for="name" class="mb-1 text-sm font-medium text-gray-700">Name</label>
+                                    <input id="name" type="text" formControlName="name" placeholder="Apple Inc."
+                                        class="rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 placeholder:text-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200" />
+                                </div>
+                                <div class="flex flex-col">
+                                    <label for="quantity"
+                                        class="mb-1 text-sm font-medium text-gray-700">Quantity</label>
+                                    <input id="quantity" type="number" formControlName="quantity"
+                                        class="rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200" />
+                                </div>
+                                <div class="flex flex-col">
+                                    <label for="midprice"
+                                        class="mb-1 text-sm font-medium text-gray-700">Midprice</label>
+                                    <input id="midprice" type="number" formControlName="midprice"
+                                        class="rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200" />
+                                </div>
+                            </div>
+                            <div class="mt-4 flex items-center justify-between">
+                                <p class="text-sm text-gray-500">Form Status: {{ quoteForm.status }}</p>
+                                <button type="submit" [disabled]="!quoteForm.valid"
+                                    class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow hover:bg-indigo-500 disabled:opacity-50">
+                                    Submit
+                                </button>
+                            </div>
+                        </form>
+                        }
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full border-collapse text-left text-sm">
+                            <thead class="bg-gray-100 text-gray-600 uppercase text-xs tracking-wider">
+                                <tr>
+                                    <th class="px-6 py-3 font-semibold">Details</th>
+                                    <th class="px-6 py-3 font-semibold">Quantity</th>
+                                    <th class="px-6 py-3 font-semibold">Midprice</th>
+                                    <th class="px-6 py-3 font-semibold">Current Price</th>
+                                    <th class="px-6 py-3 font-semibold">Daily Change %</th>
+                                    <th class="px-6 py-3 font-semibold text-right">Balance</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                @for (item of stocksItems(); track item.name) {
+                                <tr class="hover:bg-gray-50 transition-colors">
+                                    <td class="px-6 py-4">
+                                        <div class="flex items-center gap-3">
+                                            <img class="h-10 w-10 rounded-full object-cover"
+                                                src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=120&auto=format&fit=crop"
+                                                alt="img">
+                                            <div>
+                                                <div class="font-medium text-gray-900">{{item.ticker}}</div>
+                                                <div class="text-sm text-gray-500">{{item.name}}</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 text-gray-700">{{item.quantity}}</td>
+                                    <td class="px-6 py-4 text-gray-700">{{item.midprice}}</td>
+                                    <td class="px-6 py-4 text-gray-700">{{ item.price | currency }}</td>
+                                    <td class="px-6 py-4">
+                                        <span
+                                            class="inline-flex items-center rounded-full px-2 py-1 text-xs font-medium ring-1 ring-inset"
+                                            [ngClass]="{
+                                                    'bg-green-50 text-green-600 ring-green-200': item.change > 0,
+                                                    'bg-red-50 text-red-600 ring-red-200': item.change < 0
+                                                }">
+                                            {{ item.change }}%
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 text-right font-medium text-gray-900" [ngClass]="{
+                                                      ' text-green-600 ':item.balance > 0,
+                                                    'text-red-600 ': item.balance < 0
+                                                }">{{item.balance |
+                                        currency}}</td>
+                                </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
